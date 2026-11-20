@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Möblera</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong class="title">Möblera</strong>
+  <select id="plansel" title="Planritning"></select>
+  <div id="tabs"></div>
+  <div class="tools">
+    <button id="undo" title="Ångra (⌘Z)">↶</button>
+    <button id="redo" title="Gör om (⇧⌘Z)">↷</button>
+    <button id="measure" title="Mät ett avstånd (M)">📏 Mät</button>
+    <label class="check" title="Möbler stannar mot väggar när du drar. Håll Alt för att ignorera."><input type="checkbox" id="wallsnap"> Stanna vid väggar</label>
+    <label class="check" title="Visa rummens mått vägg till vägg i cm"><input type="checkbox" id="showdims"> Väggmått</label>
+    <button id="fit" title="Anpassa planritningen till fönstret (F)">Anpassa</button>
+    <button id="export" title="Spara allt till en fil">Exportera</button>
+    <button id="import" title="Läs in en tidigare exporterad fil">Importera</button>
+    <input type="file" id="importfile" accept="application/json,.json" hidden>
+  </div>
+</header>
+
+<aside>
+  <section>
+    <h2>Mina möbler</h2>
+    <ul id="furniture"></ul>
+    <p id="empty" class="hint">Inga möbler ännu. Lägg till möbler nedan och klicka sedan på en för att placera den på planritningen.</p>
+  </section>
+
+  <section>
+    <h2 id="formtitle">Lägg till möbel</h2>
+    <form id="form" autocomplete="off">
+      <label class="wide">Namn <input name="name" required placeholder="Soffa"></label>
+      <label>Bredd cm <input name="w" type="number" min="1" step="any" required></label>
+      <label>Djup cm <input name="d" type="number" min="1" step="any" required></label>
+      <label>Antal <input name="qty" type="number" min="1" step="1" value="1" required></label>
+      <label>Form
+        <select name="shape"><option value="rect">Rektangel</option><option value="ellipse">Rund</option></select>
+      </label>
+      <label class="wide">Färg <span id="swatches"></span></label>
+      <div class="wide row">
+        <button type="submit" class="primary" id="formsubmit">Lägg till</button>
+        <button type="button" id="formcancel" hidden>Avbryt</button>
+        <button type="button" id="formdelete" class="danger" hidden>Ta bort</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="selpanel" hidden>
+    <h2>Markerad</h2>
+    <p id="selname"></p>
+    <div class="row">
+      <label>Vinkel° <input id="selrot" type="number" step="1"></label>
+      <button id="rot90" title="Rotera 90° (R)">⟳ 90°</button>
+    </div>
+    <div class="row">
+      <button id="toback" title="Lägg under andra möbler, t.ex. en matta">Lägg underst</button>
+      <button id="dup" title="Placera en till (⌘D)">En till</button>
+      <button id="remove" class="danger" title="Ta bort från den här möbleringen (Delete)">Ta bort</button>
+    </div>
+  </section>
+
+  <section id="measurepanel" hidden>
+    <h2>Mätning</h2>
+    <p id="measuretext"></p>
+    <div class="row">
+      <button id="calibrate" title="Ange linjens verkliga längd för att korrigera planritningens skala">Ange verklig längd…</button>
+      <button id="clearmeasure">Rensa</button>
+    </div>
+  </section>
+
+  <section class="hint">
+    Dra för att flytta · dra i det runda handtaget eller tryck <kbd>R</kbd> för att rotera · piltangenterna flyttar 1 cm (<kbd>Shift</kbd> 10 cm) · scrolla för att zooma · dra i tom yta för att panorera.
+  </section>
+</aside>
+
+<main>
+  <svg id="plan" xmlns="http://www.w3.org/2000/svg">
+    <image id="planimg" x="0" y="0" preserveAspectRatio="none"/>
+    <g id="dims"></g>
+    <g id="items"></g>
+    <g id="overlay"></g>
+  </svg>
+  <div id="scalebar"><span></span><i></i></div>
+  <svg id="compass" viewBox="-30 -30 60 60" aria-label="Norr">
+    <g id="north">
+      <path d="M0 -10 L7 16 L0 11 L-7 16 Z"/>
+      <text y="-14" text-anchor="middle">N</text>
+    </g>
+  </svg>
+</main>
+
+<script src="furniture.js"></script>
+<script src="plans/index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

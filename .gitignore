@@ -1,0 +1,5 @@
+here-now.json
+.herenow/
+.venv/
+__pycache__/
+.DS_Store
