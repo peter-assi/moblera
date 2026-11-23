@@ -51,7 +51,7 @@ python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
 .venv/bin/python tools/make_plan.py drawing.pdf --id storgatan-12 --name "Storgatan 12" --area 84.5
 ```
 
-PDF input needs Ghostscript (`gs`). Run the script with `--help` for all options. The useful ones:
+Images can be anything Pillow reads, such as PNG, JPEG or WebP; a transparent background counts as white page. PDF input needs Ghostscript (`gs`). Run the script with `--help` for all options. The useful ones:
 
 - `--rotate` and `--crop` straighten and trim the drawing.
 - `--area` derives the scale from the living area. `--exclude-color` leaves out areas such as a balcony.
@@ -72,6 +72,15 @@ Wall detection expects walls filled in one solid colour on a white page, with wi
   --dim 2000,240,h --dim 1720,600,v --dim 2800,240,h --dim 2540,600,v --dim 2800,600,h \
   --dim 1920,1200,v --dim 2680,1120,v --dim 2000,1200,h --dim 1200,1980,h --dim 1240,1600,v \
   --dim 2100,1760,h --dim 2300,1760,v --dim 2800,1600,h --dim 2600,1600,v
+```
+
+`plans/hagalundsgatan-24` and `plans/wiboms-vag-5` come from the `source.webp` in each folder. Those drawings state neither measurements nor area, so the scale assumes that the fridge (K) is 60 cm wide:
+
+```sh
+.venv/bin/python tools/make_plan.py plans/hagalundsgatan-24/source.webp --id hagalundsgatan-24 --name "Hagalundsgatan 24" \
+  --px-per-m 36 --wall-color 0b4a44
+.venv/bin/python tools/make_plan.py plans/wiboms-vag-5/source.webp --id wiboms-vag-5 --name "Wiboms väg 5" \
+  --px-per-m 51.7 --crop 400,270,800,590 --wall-color 0b4a44 --wall-px 10
 ```
 
 ## Publishing

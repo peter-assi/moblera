@@ -92,7 +92,9 @@ def load(args):
             img = Image.open(out).convert('RGB')
             img.load()
     else:
-        img = Image.open(args.source).convert('RGB')
+        img = Image.open(args.source).convert('RGBA')
+        # Transparent backgrounds, common in WebP and PNG exports, become white page.
+        img = Image.alpha_composite(Image.new('RGBA', img.size, 'white'), img).convert('RGB')
     if args.rotate:
         img = img.rotate(args.rotate, resample=Image.BICUBIC, expand=True, fillcolor='white')
     if args.crop:
