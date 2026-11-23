@@ -61,26 +61,20 @@ Images can be anything Pillow reads, such as PNG, JPEG or WebP; a transparent ba
 
 Wall detection expects walls filled in one solid colour on a white page, with windows drawn as white gaps in the outer wall. The scale from `--area` is an estimate; check it against a real measurement.
 
-### The example
+### The plans
 
-`plans/himlabacken-7` was generated from `plans/himlabacken-7/source.pdf`. The scale bar printed on that PDF does not match the drawing, so the scale comes from the stated 115.3 m². The drawing was first rendered at 600 dpi, rotated 30° and cropped to give `plan.png`, and then:
-
-```sh
-.venv/bin/python tools/make_plan.py plans/himlabacken-7/plan.png --id himlabacken-7 --name "Himlabacken 7" \
-  --area 115.3 --north -30 --exclude-color dcdddf \
-  --dim 600,240,h --dim 600,1020,h --dim 660,600,v --dim 1200,240,h --dim 1580,600,v \
-  --dim 2000,240,h --dim 1720,600,v --dim 2800,240,h --dim 2540,600,v --dim 2800,600,h \
-  --dim 1920,1200,v --dim 2680,1120,v --dim 2000,1200,h --dim 1200,1980,h --dim 1240,1600,v \
-  --dim 2100,1760,h --dim 2300,1760,v --dim 2800,1600,h --dim 2600,1600,v
-```
-
-`plans/hagalundsgatan-24` and `plans/wiboms-vag-5` come from the `source.webp` in each folder. Those drawings state neither measurements nor area, so the scale assumes that the fridge (K) is 60 cm wide:
+None of the drawings state measurements or area, so each scale assumes that the fridge is 60 cm wide. `--url` links the plan to its listing.
 
 ```sh
 .venv/bin/python tools/make_plan.py plans/hagalundsgatan-24/source.webp --id hagalundsgatan-24 --name "Hagalundsgatan 24" \
+  --url "https://www.notar.se/kopa-bostad/objekt/CMBOLGH5EGQQT00NTBKVTCR?utm_source=hemnet&utm_medium=referral&utm_content=listing&utm_campaign=upcoming" \
   --px-per-m 36 --wall-color 0b4a44
-.venv/bin/python tools/make_plan.py plans/wiboms-vag-5/source.webp --id wiboms-vag-5 --name "Wiboms väg 5" \
+.venv/bin/python tools/make_plan.py plans/wiboms-vag-5/source.webp --id wiboms-vag-5 --name "Wiboms väg 5, Västra Skogen" \
+  --url "https://www.notar.se/kopa-bostad/objekt/OBJ5Q4FK7N2X3TCHQ8RBR?utm_source=hemnet&utm_medium=referral&utm_content=listing&utm_campaign=for-sale" \
   --px-per-m 51.7 --crop 400,270,800,590 --wall-color 0b4a44 --wall-px 10
+.venv/bin/python tools/make_plan.py plans/odlingsvagen-3/source.jpg --id odlingsvagen-3 --name "Odlingvägen 3, Bergshamra" \
+  --url "https://www.fastighetsbyran.com/sv/sverige/till-salu/stockholms-lan/solna-stad/objekt/?utm_source=hemnet&utm_medium=referral&utm_content=listing&objektID=1175895" \
+  --px-per-m 58.3 --crop 20,40,770,890 --wall-color 919193 --wall-px 9
 ```
 
 ## Publishing

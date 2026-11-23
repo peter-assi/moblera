@@ -268,6 +268,9 @@
     if ($('planimg').getAttribute('href') !== p.src) $('planimg').setAttribute('href', p.src);
     $('compass').style.display = typeof p.north === 'number' ? '' : 'none';
     $('north').setAttribute('transform', `rotate(${p.north || 0})`);
+    const link = $('planlink');
+    if (p.url) link.href = p.url; else link.removeAttribute('href');
+    link.hidden = !p.url;
     document.title = `${p.name} – Möblera`;
   };
 

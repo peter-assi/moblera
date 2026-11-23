@@ -27,7 +27,9 @@ header {
 .tab.active { background: #05469a; border-color: #05469a; color: #fff; }
 .tab small { opacity: .7; cursor: pointer; }
 .tab small:hover { opacity: 1; }
-#plansel { width: auto; max-width: 220px; }
+#plansel { width: auto; max-width: 280px; }
+#planlink { color: #05469a; white-space: nowrap; text-decoration: none; }
+#planlink:hover { text-decoration: underline; }
 .tools { display: flex; gap: 6px; align-items: center; }
 
 button, select, input {
