@@ -65,6 +65,9 @@ def parse_args():
     p.add_argument('--rotate', type=float, default=0, help='rotate counter-clockwise by this many degrees so the walls are axis-aligned')
     p.add_argument('--crop', type=box, metavar='X,Y,W,H', help='crop, in pixels, applied after rotating')
     p.add_argument('--wall-color', type=hex_color, default='05469a', help='fill colour of the walls (default 05469a)')
+    p.add_argument('--outline-walls', type=int, metavar='LENGTH',
+                   help='walls are drawn as two dark lines with white between; LENGTH is the shortest wall line in '
+                        'pixels, so shorter strokes such as text and door arcs are ignored')
     p.add_argument('--tolerance', type=int, default=60, help='per-channel tolerance for the wall colour (default 60)')
     p.add_argument('--exclude-color', type=hex_color, action='append', default=[],
                    help='fill colour of areas that are not living area, e.g. a balcony; only used with --area. Repeatable')
@@ -122,7 +125,15 @@ def detect(img, args):
     sizes = ndi.sum(~outside, labels, range(1, count + 1))
     inside = ndi.binary_fill_holes(labels == 1 + np.argmax(sizes))
 
-    wall = inside & near(rgb, args.wall_color, args.tolerance)
+    if args.outline_walls:
+        # Keep long straight dark strokes, then fill the white between the two lines of each wall.
+        dark = inside & (rgb.mean(axis=-1) < 160)
+        n = args.outline_walls
+        strokes = ndi.binary_opening(dark, structure=np.ones((1, n))) | ndi.binary_opening(dark, structure=np.ones((n, 1)))
+        gap = 2 * wall_px + 6
+        wall = inside & ndi.binary_closing(strokes, structure=np.ones((gap, gap)), border_value=0)
+    else:
+        wall = inside & near(rgb, args.wall_color, args.tolerance)
     if not wall.any():
         sys.exit('Found no walls. Check --wall-color and --tolerance, or use --no-mask.')
     outer = ndi.binary_opening(wall, structure=EIGHT, iterations=wall_px)
@@ -132,6 +143,9 @@ def detect(img, args):
     rim = ndi.binary_dilation(~inside, structure=EIGHT, iterations=wall_px + 2)
     hit = np.unique(labels[rim & (labels > 0)])
     window = np.isin(labels, hit) & (labels > 0)
+    if args.outline_walls:
+        # Outlined walls already enclose their windows, and every room touches the white inside its outer wall.
+        window[:] = False
 
     excluded = np.zeros_like(inside)
     for color in args.exclude_color:

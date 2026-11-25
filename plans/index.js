@@ -3,4 +3,5 @@ window.MOBLERA_PLAN_IDS = [
   'hagalundsgatan-24',
   'wiboms-vag-5',
   'odlingsvagen-3',
+  'armegatan-36f',
 ];

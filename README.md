@@ -58,6 +58,7 @@ Images can be anything Pillow reads, such as PNG, JPEG or WebP; a transparent ba
 - `--px-per-m` sets a known scale instead.
 - `--dim X,Y,h` adds a wall-to-wall measurement line through that pixel (`h` horizontal, `v` vertical).
 - `--wall-color` sets the fill colour of the walls. `--no-mask` skips wall detection.
+- `--outline-walls LENGTH` is for drawings whose walls are two thin dark lines with white between. Dark strokes shorter than LENGTH pixels, such as text and door arcs, are ignored.
 
 Wall detection expects walls filled in one solid colour on a white page, with windows drawn as white gaps in the outer wall. The scale from `--area` is an estimate; check it against a real measurement.
 
@@ -75,6 +76,9 @@ None of the drawings state measurements or area, so each scale assumes that the 
 .venv/bin/python tools/make_plan.py plans/odlingsvagen-3/source.jpg --id odlingsvagen-3 --name "Odlingvägen 3, Bergshamra" \
   --url "https://www.fastighetsbyran.com/sv/sverige/till-salu/stockholms-lan/solna-stad/objekt/?utm_source=hemnet&utm_medium=referral&utm_content=listing&objektID=1175895" \
   --px-per-m 58.3 --crop 20,40,770,890 --wall-color 919193 --wall-px 9
+.venv/bin/python tools/make_plan.py plans/armegatan-36f/source.avif --id armegatan-36f --name "Armégatan 36F" \
+  --url "https://www.bjurfors.se/sv/tillsalu/stockholm/solna/vastra-skogen/armegatan-36f/?utm_source=hemnet&utm_medium=referral&utm_content=listing" \
+  --px-per-m 75 --crop 60,50,1580,740 --outline-walls 40 --wall-px 8
 ```
 
 ## Publishing
