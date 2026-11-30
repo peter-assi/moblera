@@ -58,13 +58,14 @@ Images can be anything Pillow reads, such as PNG, JPEG or WebP; a transparent ba
 - `--px-per-m` sets a known scale instead.
 - `--dim X,Y,h` adds a wall-to-wall measurement line through that pixel (`h` horizontal, `v` vertical).
 - `--wall-color` sets the fill colour of the walls. `--no-mask` skips wall detection.
+- `--floor-region 'X,Y;X,Y;X,Y;...'` manually outlines usable floor in final-image pixels; repeat it for separate regions, for example when windows leave gaps in the outside walls.
 - `--outline-walls LENGTH` is for drawings whose walls are two thin dark lines with white between. Dark strokes shorter than LENGTH pixels, such as text and door arcs, are ignored.
 
 Wall detection expects walls filled in one solid colour on a white page, with windows drawn as white gaps in the outer wall. The scale from `--area` is an estimate; check it against a real measurement.
 
 ### The plans
 
-None of the drawings state measurements or area, so each scale assumes that the fridge is 60 cm wide. `--url` links the plan to its listing.
+The Hagalundsgatan and Wiboms drawings don't state measurements or area, so their scales assume that the fridge (K) is 60 cm wide. Segervägen 203's listing states 109 m²; its two floor levels are combined side by side in `source.png`, and the usable floor regions exclude the balcony. `--url` links a plan to its listing.
 
 ```sh
 .venv/bin/python tools/make_plan.py plans/hagalundsgatan-24/source.webp --id hagalundsgatan-24 --name "Hagalundsgatan 24" \
@@ -79,6 +80,11 @@ None of the drawings state measurements or area, so each scale assumes that the 
 .venv/bin/python tools/make_plan.py plans/armegatan-36f/source.avif --id armegatan-36f --name "Armégatan 36F" \
   --url "https://www.bjurfors.se/sv/tillsalu/stockholm/solna/vastra-skogen/armegatan-36f/?utm_source=hemnet&utm_medium=referral&utm_content=listing" \
   --px-per-m 75 --crop 60,50,1580,740 --outline-walls 40 --wall-px 8
+.venv/bin/python tools/make_plan.py plans/segervagen-203/source.png --id segervagen-203 --name "Segervägen 203" \
+  --url "https://www.maklarhuset.se/bostad/sverige/stockholm/alvsjo/segervagen/676673?utm_source=booli&utm_medium=referral&utm_campaign=snart-till-salu&utm_content=segervagen%2B203" \
+  --area 109 --wall-color 000000 --tolerance 60 \
+  --floor-region '70,275;666,275;666,1120;70,1120' \
+  --floor-region '938,310;1520,310;1520,1070;938,1070'
 ```
 
 ## Publishing

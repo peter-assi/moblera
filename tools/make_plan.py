@@ -50,6 +50,16 @@ def box(value):
         raise argparse.ArgumentTypeError(f'expected X,Y,W,H: {value}')
 
 
+def polygon(value):
+    try:
+        points = [tuple(int(v) for v in point.split(',')) for point in value.split(';')]
+        if len(points) < 3 or any(len(point) != 2 for point in points):
+            raise ValueError
+        return points
+    except ValueError:
+        raise argparse.ArgumentTypeError(f'expected X,Y;X,Y;X,Y: {value}')
+
+
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('source', type=Path, help='PDF or image of the floor plan')
@@ -65,6 +75,9 @@ def parse_args():
     p.add_argument('--rotate', type=float, default=0, help='rotate counter-clockwise by this many degrees so the walls are axis-aligned')
     p.add_argument('--crop', type=box, metavar='X,Y,W,H', help='crop, in pixels, applied after rotating')
     p.add_argument('--wall-color', type=hex_color, default='05469a', help='fill colour of the walls (default 05469a)')
+    p.add_argument('--floor-region', type=polygon, action='append', metavar='POINTS',
+                   help='manually outline usable floor as X,Y;X,Y;X,Y;... in final-image pixels. Repeatable; '
+                        'walls are still blocked inside these regions.')
     p.add_argument('--outline-walls', type=int, metavar='LENGTH',
                    help='walls are drawn as two dark lines with white between; LENGTH is the shortest wall line in '
                         'pixels, so shorter strokes such as text and door arcs are ignored')
@@ -81,6 +94,8 @@ def parse_args():
         p.error('--id may only contain a-z, 0-9 and dashes')
     if args.no_mask and (args.area or args.dim):
         p.error('--area and --dim need wall detection; drop --no-mask')
+    if args.no_mask and args.floor_region:
+        p.error('--floor-region needs a wall mask; drop --no-mask')
     return args
 
 
@@ -114,6 +129,19 @@ def detect(img, args):
     """Returns (blocked, floor): where furniture cannot go, and the living area."""
     rgb = np.asarray(img).astype(int)
     wall_px = args.wall_px or max(2, round(img.width * 0.005))
+
+    if args.floor_region:
+        regions = Image.new('1', img.size, 0)
+        from PIL import ImageDraw
+        draw = ImageDraw.Draw(regions)
+        for points in args.floor_region:
+            draw.polygon(points, fill=1)
+        floor = np.asarray(regions, dtype=bool).copy()
+        wall = near(rgb, args.wall_color, args.tolerance)
+        if not wall.any():
+            sys.exit('Found no walls. Check --wall-color and --tolerance.')
+        floor &= ~wall
+        return ~floor, floor
 
     white = np.all(rgb > 250, axis=-1)
     labels, _ = ndi.label(white)
