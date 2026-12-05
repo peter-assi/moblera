@@ -65,7 +65,7 @@ Wall detection expects walls filled in one solid colour on a white page, with wi
 
 ### The plans
 
-The Hagalundsgatan and Wiboms drawings don't state measurements or area, so their scales assume that the fridge (K) is 60 cm wide. Segervägen 203's listing states 109 m²; its two floor levels are combined side by side in `source.png`, and the usable floor regions exclude the balcony. `--url` links a plan to its listing.
+The Hagalundsgatan and Wiboms drawings don't state measurements or area, so their scales assume that the fridge (K) is 60 cm wide. Segervägen 203's listing states 109 m²; its two floor levels are combined side by side in `source.png`, and the usable floor regions exclude the balcony. Klubbacken 28's listing states 106 m²; its manual floor regions account for the gaps in the exterior walls. `--url` links a plan to its listing.
 
 ```sh
 .venv/bin/python tools/make_plan.py plans/hagalundsgatan-24/source.webp --id hagalundsgatan-24 --name "Hagalundsgatan 24" \
@@ -85,6 +85,11 @@ The Hagalundsgatan and Wiboms drawings don't state measurements or area, so thei
   --area 109 --wall-color 000000 --tolerance 60 \
   --floor-region '70,275;666,275;666,1120;70,1120' \
   --floor-region '938,310;1520,310;1520,1070;938,1070'
+.venv/bin/python tools/make_plan.py plans/klubbacken-28/source.png --id klubbacken-28 --name "Klubbacken 28" \
+  --url "https://www.viewmakleri.se/objekt/klubbacken-28-hagersten-malarhojden" \
+  --area 106 --wall-color 000000 --tolerance 60 \
+  --floor-region '170,55;770,55;770,525;170,525' \
+  --floor-region '170,525;1160,525;1160,1630;170,1630'
 ```
 
 ## Publishing
