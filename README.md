@@ -2,7 +2,7 @@
 
 Try furnishing a home on its floor plan, to scale, with the furniture you own.
 
-![Furnishing Hagalundsgatan 24 in Möblera](docs/demo.gif)
+![Furnishing Odlingvägen 3 in Möblera with made-up furniture](docs/demo.gif)
 
 [Watch the demo as a video](docs/demo.mp4).
 
