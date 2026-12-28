@@ -2,6 +2,10 @@
 
 Try furnishing a home on its floor plan, to scale, with the furniture you own.
 
+![Furnishing Hagalundsgatan 24 in Möblera](docs/demo.gif)
+
+[Watch the demo as a video](docs/demo.mp4).
+
 Open `index.html` in a browser. There is no build step and no server.
 
 - **Plans** are picked in the menu at the top left. Each plan has its own layouts ("möbleringar").
